@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Get in Touch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-hover: #3a56d4;
+            --error-color: #ef233c;
+            --success-color: #4cc9f0;
+            --border-color: #e9ecef;
+            --text-color: #2b2d42;
+            --light-gray: #f8f9fa;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            margin: 2rem;
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transform: translateY(0);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light-gray);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            padding-left: 1rem;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            pointer-events: none;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            height: 0;
+            transition: var(--transition);
+        }
+
+        .error input,
+        .error textarea {
+            border-color: var(--error-color);
+            background-color: rgba(239, 35, 60, 0.05);
+        }
+
+        .error .error-message {
+            opacity: 1;
+            height: auto;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.5);
+        }
+
+        .success-message {
+            background-color: var(--success-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .character-count {
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            input,
+            textarea {
+                padding: 0.75rem 0.75rem 0.75rem 2.25rem;
+            }
+            
+            .input-icon {
+                left: 0.75rem;
+            }
+        }
+
+        /* Loading state */
+        .loading .submit-text {
+            display: none;
+        }
+
+        .loading .spinner {
+            display: block;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Get in Touch</h1>
+        
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <h3>Message Sent!</h3>
+            <p>Thank you for contacting us. We'll get back to you soon.</p>
+        </div>
+        
+        <form id="contactForm" novalidate>
+            <div class="form-group" id="nameGroup">
+                <label for="name">Full Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="name" name="name" aria-describedby="nameError" placeholder="John Doe" required>
+                </div>
+                <span class="error-message" id="nameError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Please enter your full name
+                </span>
+            </div>
+            
+            <div class="form-group" id="emailGroup">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" aria-describedby="emailError" placeholder="john@example.com" required>
+                </div>
+                <span class="error-message" id="emailError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Please enter a valid email address
+                </span>
+            </div>
+            
+            <div class="form-group" id="messageGroup">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" aria-describedby="messageError" placeholder="How can we help you?" required></textarea>
+                <div class="character-count"><span id="charCount">0</span>/500</div>
+                <span class="error-message" id="messageError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Please enter your message (minimum 10 characters)
+                </span>
+            </div>
+            
+            <button type="submit" id="submitBtn">
+                <span class="submit-text">Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+                <div class="spinner"></div>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            const nameGroup = document.getElementById('nameGroup');
+            const emailGroup = document.getElementById('emailGroup');
+            const messageGroup = document.getElementById('messageGroup');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Enhanced email validation regex
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            
+            // Character count for message
+            messageInput.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = count;
+                
+                if (count > 500) {
+                    charCount.style.color = 'var(--error-color)';
+                } else {
+                    charCount.style.color = '';
+                }
+            });
+            
+            // Validate individual fields with enhanced checks
+            function validateName() {
+                const name = nameInput.value.trim();
+                if (name === '' || name.length < 2) {
+                    nameGroup.classList.add('error');
+                    return false;
+                }
+                nameGroup.classList.remove('error');
+                return true;
+            }
+            
+            function validateEmail() {
+                const email = emailInput.value.trim();
+                if (email === '' || !emailRegex.test(email)) {
+                    emailGroup.classList.add('error');
+                    return false;
+                }
+                emailGroup.classList.remove('error');
+                return true;
+            }
+            
+            function validateMessage() {
+                const message = messageInput.value.trim();
+                if (message === '' || message.length < 10) {
+                    messageGroup.classList.add('error');
+                    return false;
+                }
+                messageGroup.classList.remove('error');
+                return true;
+            }
+            
+            // Real-time validation with debounce
+            let timeout;
+            function debounceValidation(fn, delay) {
+                clearTimeout(timeout);
+                timeout = setTimeout(fn, delay);
+            }
+            
+            nameInput.addEventListener('input', () => debounceValidation(validateName, 300));
+            emailInput.addEventListener('input', () => debounceValidation(validateEmail, 300));
+            messageInput.addEventListener('input', () => debounceValidation(validateMessage, 300));
+            
+            // Form submission with loading state
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const isNameValid = validateName();
+                const isEmailValid = validateEmail();
+                const isMessageValid = validateMessage();
+                
+                if (isNameValid && isEmailValid && isMessageValid) {
+                    // Show loading state
+                    submitBtn.classList.add('loading');
+                    
+                    // Simulate API call with timeout
+                    setTimeout(() => {
+                        // Hide form and show success message
+                        form.style.display = 'none';
+                        successMessage.style.display = 'block';
+                        
+                        // Reset form and button state
+                        form.reset();
+                        submitBtn.classList.remove('loading');
+                        charCount.textContent = '0';
+                        
+                        // Reset form after 5 seconds
+                        setTimeout(() => {
+                            form.style.display = 'block';
+                            successMessage.style.display = 'none';
+                            nameInput.focus();
+                        }, 5000);
+                    }, 1500);
+                } else {
+                    // Shake form to indicate errors
+                    form.classList.add('shake');
+                    setTimeout(() => form.classList.remove('shake'), 400);
+                    
+                    // Focus on first invalid field
+                    if (!isNameValid) {
+                        nameInput.focus();
+                    } else if (!isEmailValid) {
+                        emailInput.focus();
+                    } else {
+                        messageInput.focus();
+                    }
+                }
+            });
+            
+            // Accessibility enhancements
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(msg => {
+                msg.setAttribute('aria-live', 'polite');
+                msg.setAttribute('role', 'alert');
+            });
+            
+            // Add focus styles for keyboard navigation
+            document.addEventListener('keyup', function(e) {
+                if (e.key === 'Tab') {
+                    document.documentElement.classList.add('keyboard-focus');
+                }
+            });
+            
+            document.addEventListener('mousedown', function() {
+                document.documentElement.classList.remove('keyboard-focus');
+            });
+        });
+    </script>
+</body>
+</html>
